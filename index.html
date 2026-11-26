@@ -1041,7 +1041,7 @@
             <a class="site-brand" href="#" aria-label="Suyang Wang homepage">WSY</a>
             <nav class="site-nav" aria-label="Primary navigation">
                 <a class="is-active" href="#">Home</a>
-                <a href="#blog">Blog</a>
+                <!-- <a href="#blog">Blog</a> -->
                 <a href="#publications">Publications</a>
             </nav>
             <div class="site-actions">
@@ -1148,7 +1148,7 @@
     </section>
 
     <!-- Blog Section -->
-    <section id="blog" class="home-blog-section py-24 bg-white text-left overflow-hidden border-b border-gray-100">
+    <section id="blog" class="home-blog-section py-24 bg-white text-left overflow-hidden border-b border-gray-100" hidden>
         <div class="max-w-[1400px] mx-auto px-6 md:px-12">
             <div class="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between reveal">
                 <div>
@@ -1196,6 +1196,12 @@
             </div>
         </div>
     </section>
+
+    <script>
+        if (window.location.hash === '#blog' && document.getElementById('blog').hidden) {
+            window.location.replace('blog/index.html');
+        }
+    </script>
 
     <!-- Publications Section -->
     <section id="publications" class="pt-24 pb-24 bg-white text-left overflow-hidden border-b border-gray-100">
