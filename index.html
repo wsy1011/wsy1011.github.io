@@ -1198,8 +1198,14 @@
     </section>
 
     <script>
-        if (window.location.hash === '#blog' && document.getElementById('blog').hidden) {
-            window.location.replace('blog/index.html');
+        if (document.getElementById('blog').hidden) {
+            const redirectLegacyBlogLink = () => {
+                if (window.location.hash === '#blog') {
+                    window.location.replace('blog/index.html');
+                }
+            };
+            window.addEventListener('hashchange', redirectLegacyBlogLink);
+            redirectLegacyBlogLink();
         }
     </script>
 
